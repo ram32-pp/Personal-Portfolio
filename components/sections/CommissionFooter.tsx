@@ -192,13 +192,20 @@ export function CommissionFooter() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between py-3.5 text-[13.5px] font-medium text-[var(--ink-primary)] transition-colors hover:text-[var(--accent)]"
+                      className="group flex items-center justify-between gap-3 py-3.5 text-[13.5px] font-medium text-[var(--ink-primary)] transition-colors hover:text-[var(--accent)]"
                     >
-                      <span>{link.label}</span>
+                      <span className="flex min-w-0 items-baseline gap-2.5">
+                        <span>{link.label}</span>
+                        {link.label === "LinkedIn" && (
+                          <span className="truncate text-[12px] font-normal text-[var(--ink-muted)] tabular-mono">
+                            linkedin.com/in/rammaharaj
+                          </span>
+                        )}
+                      </span>
                       <ArrowUpRight
                         size={14}
                         strokeWidth={1.35}
-                        className="text-[var(--ink-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
+                        className="shrink-0 text-[var(--ink-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
                       />
                     </a>
                   ))}

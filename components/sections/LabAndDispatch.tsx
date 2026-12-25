@@ -4,6 +4,7 @@ import {
   SHOW_UNIVERSITY_DETAILS,
   SITE_PROFILE,
 } from "@/data/profile";
+import { ArrowUpRight } from "lucide-react";
 import { MEDIA_ASSETS } from "@/data/media";
 import { SafeMediaFrame } from "@/components/system/SafeMediaFrame";
 import { OrbitalArcsSvg } from "@/components/layout/OrbitalArcsSvg";
@@ -82,6 +83,15 @@ export function LabAndDispatch() {
                   {SITE_PROFILE.publicName}
                 </p>
                 <p>{SITE_PROFILE.city}</p>
+                <a
+                  href={SITE_PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 pt-0.5 text-[12.5px] font-medium text-[var(--accent)] transition-opacity hover:opacity-80"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>

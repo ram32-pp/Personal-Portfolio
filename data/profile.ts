@@ -21,7 +21,7 @@ export const SITE_PROFILE = {
   timezone: "Asia/Karachi",
   domain: "[YOUR_DOMAIN]",
   email: "maharajram32@gmail.com",
-  linkedinUrl: "https://www.linkedin.com/in/rammaharaj",
+  linkedinUrl: "https://linkedin.com/in/rammaharaj",
   githubUrl: "[YOUR_GITHUB_URL]",
   upworkUrl: "[YOUR_UPWORK_URL]",
   fiverrUrl: "[YOUR_FIVERR_URL]",
