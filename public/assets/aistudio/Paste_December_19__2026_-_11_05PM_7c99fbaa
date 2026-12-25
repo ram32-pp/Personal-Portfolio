@@ -1,0 +1,438 @@
+## Error Type
+Console Error
+
+## Error Message
+A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <SegmentViewNode type="layout" pagePath="layout.tsx">
+      <SegmentTrieNode>
+      <HTTPAccessFallbackBoundary notFound={[...]}>
+        <HTTPAccessFallbackErrorBoundary pathname="/" notFound={[...]} forbidden={undefined} unauthorized={undefined} ...>
+          <link>
+          <RootLayout>
+            <html lang="en" data-spectrum="optical" suppressHydrationWarning={true} className="__variable...">
+              ...
+                <LazyMotion features={{...}}>
+                  <MotionConfig reducedMotion="user">
+                    <TelemetryBar>
+                      <header className="surface-tr...">
+                        <div className="mx-auto fl...">
+                          <div>
+                          <nav>
+                          <div className="flex shrin...">
+                            <SpectrumToggle>
+                              <div role="group" aria-label="Display sp..." className="relative i...">
+                                <button
+                                  type="button"
+                                  onClick={function onClick}
+                                  aria-pressed={true}
+                                  className="relative z-10 whitespace-nowrap px-2.5 py-1 text-[10px] font-medium track..."
+-                                 fdprocessedid="1zyo4o"
+                                >
+                                <button
+                                  type="button"
+                                  onClick={function onClick}
+                                  aria-pressed={false}
+                                  className="relative z-10 whitespace-nowrap px-2.5 py-1 text-[10px] font-medium track..."
+-                                 fdprocessedid="9137jr"
+                                >
+                            <button
+                              type="button"
+                              onClick={function onClick}
+                              title="Open command palette (⌘K)"
+                              aria-label="Open command palette (⌘K)"
+                              className="hidden shrink-0 items-center border border-[var(--border-hairline)] bg-[var(-..."
+-                             fdprocessedid="fj4o1c"
+                            >
++                             ⌘K
+                            ...
+                      ...
+                    ...
+                      <SegmentViewNode type="page" pagePath="page.tsx">
+                        <SegmentTrieNode>
+                        <HomePage>
+                          <section>
+                          ...
+                            <div className="mx-auto ma...">
+                              <div className="mb-10 flex...">
+                                <div>
+                                <LensSwitcher>
+                                  <div role="tablist" aria-label="Filter sel..." className="inline-fle...">
+                                    <button
+                                      role="tab"
+                                      type="button"
+                                      aria-selected={true}
+                                      onClick={function onClick}
+                                      className="relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-no..."
+-                                     fdprocessedid="fbf50a"
+                                    >
+                                    <button
+                                      role="tab"
+                                      type="button"
+                                      aria-selected={false}
+                                      onClick={function onClick}
+                                      className="relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-no..."
+-                                     fdprocessedid="n8gpe"
+                                    >
+                                    <button
+                                      role="tab"
+                                      type="button"
+                                      aria-selected={false}
+                                      onClick={function onClick}
+                                      className="relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-no..."
+-                                     fdprocessedid="xsyw5k"
+                                    >
+                              ...
+                                <div className="space-y-6 ..." style={{opacity:1, ...}} ...>
+                                  <ProjectCard project={{slug:"claro", ...}}>
+                                    <article className={"surface-..."}>
+                                      <div className="flex flex-...">
+                                        <div>
+                                        <div className="flex shrin...">
+                                          <div role="group" aria-label="View mode ..." className="inline-fle...">
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={true}
+                                              className="whitespace-nowrap px-2.5 py-1 text-[10px] tracking-[0.08em] u..."
+-                                             fdprocessedid="y61ojg"
+                                            >
++                                             PREVIEW
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={false}
+                                              className="whitespace-nowrap px-2.5 py-1 text-[10px] tracking-[0.08em] u..."
+-                                             fdprocessedid="1um56a"
+                                            >
++                                             ARCHITECTURE
+                                          ...
+                                      ...
+                                        <ClaroScrubberVisual>
+                                          <div className="flex flex-...">
+                                            <div role="group" aria-label="Select Cla..." className="grid grid-...">
+                                              <button
+                                                type="button"
+                                                onClick={function onClick}
+                                                aria-pressed={true}
+                                                className="flex flex-col items-start gap-0.5 px-3.5 py-2.5 text-left t..."
+-                                               fdprocessedid="43r0j"
+                                              >
+                                              <button
+                                                type="button"
+                                                onClick={function onClick}
+                                                aria-pressed={false}
+                                                className="flex flex-col items-start gap-0.5 px-3.5 py-2.5 text-left t..."
+-                                               fdprocessedid="vck8p"
+                                              >
+                                              <button
+                                                type="button"
+                                                onClick={function onClick}
+                                                aria-pressed={false}
+                                                className="flex flex-col items-start gap-0.5 px-3.5 py-2.5 text-left t..."
+-                                               fdprocessedid="0njzdi"
+                                              >
+                                              <button
+                                                type="button"
+                                                onClick={function onClick}
+                                                aria-pressed={false}
+                                                className="flex flex-col items-start gap-0.5 px-3.5 py-2.5 text-left t..."
+-                                               fdprocessedid="qnqtr"
+                                              >
+                                            ...
+                                      ...
+                                  <div className="grid grid-...">
+                                    <ProjectCard project={{slug:"omni...", ...}} className="lg:col-span-7" ...>
+                                      <article className="surface-tr...">
+                                        <div className="flex flex-...">
+                                          <div>
+                                          <div className="flex items...">
+                                            <div className="flex shrin...">
+                                              <div role="group" aria-label="View mode ..." className="inline-fle...">
+                                                <button
+                                                  type="button"
+                                                  onClick={function onClick}
+                                                  aria-pressed={true}
+                                                  className="whitespace-nowrap px-2.5 py-1 text-[10px] tracking-[0.08e..."
+-                                                 fdprocessedid="f1duy"
+                                                >
++                                                 PREVIEW
+                                                <button
+                                                  type="button"
+                                                  onClick={function onClick}
+                                                  aria-pressed={false}
+                                                  className="whitespace-nowrap px-2.5 py-1 text-[10px] tracking-[0.08e..."
+-                                                 fdprocessedid="tv1ftr"
+                                                >
++                                                 ARCHITECTURE
+                                              ...
+                                        ...
+                                          <div className="flex h-ful...">
+                                            <div className="flex flex-...">
+                                              <div className="flex items..." role="group" aria-label="Sample inp...">
+                                                <button
+                                                  type="button"
+                                                  onClick={function onClick}
+                                                  aria-pressed={true}
+                                                  className="px-2.5 py-1 text-[10px] tracking-[0.08em] uppercase tabul..."
+-                                                 fdprocessedid="ws6p"
+                                                >
++                                                 Invoice
+                                                <button
+                                                  type="button"
+                                                  onClick={function onClick}
+                                                  aria-pressed={false}
+                                                  className="px-2.5 py-1 text-[10px] tracking-[0.08em] uppercase tabul..."
+-                                                 fdprocessedid="44b4z"
+                                                >
++                                                 Field Log
+                                                <button
+                                                  type="button"
+                                                  onClick={function onClick}
+                                                  aria-pressed={false}
+                                                  className="px-2.5 py-1 text-[10px] tracking-[0.08em] uppercase tabul..."
+-                                                 fdprocessedid="qw2gc8"
+                                                >
++                                                 Ops Note
+                                              <div className="flex items..." role="group" aria-label="Output format">
+                                                <button
+                                                  type="button"
+                                                  onClick={function onClick}
+                                                  aria-pressed={true}
+                                                  className="px-2.5 py-1 text-[10px] tracking-[0.08em] uppercase tabul..."
+-                                                 fdprocessedid="oyo13"
+                                                >
++                                                 JSON
+                                                <button
+                                                  type="button"
+                                                  onClick={function onClick}
+                                                  aria-pressed={false}
+                                                  className="px-2.5 py-1 text-[10px] tracking-[0.08em] uppercase tabul..."
+-                                                 fdprocessedid="cujxx"
+                                                >
++                                                 TABLE
+                                            ...
+                                        ...
+                                    ...
+                                      <div className="flex items...">
+                                        <div className="flex shrin...">
+                                          <div role="group" aria-label="View mode ..." className="inline-fle...">
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={true}
+                                              className="whitespace-nowrap px-2.5 py-1 text-[10px] tracking-[0.08em] u..."
+-                                             fdprocessedid="klodc"
+                                            >
++                                             PREVIEW
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={false}
+                                              className="whitespace-nowrap px-2.5 py-1 text-[10px] tracking-[0.08em] u..."
+-                                             fdprocessedid="o59kpe"
+                                            >
++                                             ARCHITECTURE
+                                          ...
+                                  <ProjectCard project={{slug:"zero...", ...}}>
+                                    <article className={"surface-..."}>
+                                      <div className="flex flex-...">
+                                        <div>
+                                        <div className="flex shrin...">
+                                          <div role="group" aria-label="View mode ..." className="inline-fle...">
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={true}
+                                              className="whitespace-nowrap px-2.5 py-1 text-[10px] tracking-[0.08em] u..."
+-                                             fdprocessedid="pagfak"
+                                            >
++                                             PREVIEW
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={false}
+                                              className="whitespace-nowrap px-2.5 py-1 text-[10px] tracking-[0.08em] u..."
+-                                             fdprocessedid="dkisd"
+                                            >
++                                             ARCHITECTURE
+                                          ...
+                                      ...
+                                        <div data-cursor="SCHEMATIC" className="flex flex-...">
+                                          <div className="flex flex-...">
+                                            <div className="inline-fle..." role="tablist" aria-label="Switch wor...">
+                                              <button
+                                                type="button"
+                                                role="tab"
+                                                aria-selected={true}
+                                                onClick={function onClick}
+                                                className="px-3 py-1.5 text-[11px] font-medium tracking-[0.06em] upper..."
+-                                               fdprocessedid="4dk9u9"
+                                              >
++                                               INTERNATIONAL_MODEL
+                                              <button
+                                                type="button"
+                                                role="tab"
+                                                aria-selected={false}
+                                                onClick={function onClick}
+                                                className="px-3 py-1.5 text-[11px] font-medium tracking-[0.06em] upper..."
+-                                               fdprocessedid="o43kn4"
+                                              >
++                                               COMMERCIAL_MODEL
+                                            ...
+                                          ...
+                                      ...
+                                  ...
+                          <section>
+                          <section>
+                          <HomePage>
+                            <CommissionFooter>
+                              <footer id="contact" aria-labelledby="contact-he..." className="surface-tr...">
+                                <div className="mx-auto ma...">
+                                  <div>
+                                  <h2>
+                                  <div className="mt-14 grid...">
+                                    <div className="flex flex-...">
+                                      <div className="space-y-8">
+                                        <div>
+                                          <div>
+                                          <button
+                                            type="button"
+                                            onClick={function copyEmail}
+                                            className="group flex w-full items-center justify-between gap-3 border bor..."
+-                                           fdprocessedid="38sob5"
+                                          >
+                                        ...
+                                      ...
+                                    <div className="lg:col-span-7">
+                                      <form onSubmit={function handleSubmit} noValidate={true} className="space-y-8">
+                                        <input>
+                                        <div>
+                                          <div>
+                                          <div className="flex flex-...">
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={true}
+                                              className="rounded-full border px-4 py-2 text-[12px] font-medium transit..."
+-                                             fdprocessedid="hoxa3k"
+                                            >
++                                             AI Web App
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={false}
+                                              className="rounded-full border px-4 py-2 text-[12px] font-medium transit..."
+-                                             fdprocessedid="givbmm"
+                                            >
++                                             Data Pipeline
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={false}
+                                              className="rounded-full border px-4 py-2 text-[12px] font-medium transit..."
+-                                             fdprocessedid="7qz78g"
+                                            >
++                                             Commercial Site
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={false}
+                                              className="rounded-full border px-4 py-2 text-[12px] font-medium transit..."
+-                                             fdprocessedid="iu26fm"
+                                            >
++                                             Advisory / Other
+                                        <div>
+                                          <div>
+                                          <div className="flex flex-...">
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={false}
+                                              className="rounded-full border px-4 py-2 text-[12px] font-medium transit..."
+-                                             fdprocessedid="p2tqeh"
+                                            >
++                                             Urgent (2–4 wks)
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={true}
+                                              className="rounded-full border px-4 py-2 text-[12px] font-medium transit..."
+-                                             fdprocessedid="tfo2v"
+                                            >
++                                             Standard (1–2 mos)
+                                            <button
+                                              type="button"
+                                              onClick={function onClick}
+                                              aria-pressed={false}
+                                              className="rounded-full border px-4 py-2 text-[12px] font-medium transit..."
+-                                             fdprocessedid="n4yl6de"
+                                            >
++                                             Flexible
+                                        <div className="space-y-6">
+                                          <div>
+                                          <div>
+                                            <label>
+                                            <input
+                                              id="brief-email"
+                                              type="email"
+                                              value=""
+                                              onChange={function onChange}
+                                              placeholder="Your email"
+                                              autoComplete="email"
+                                              className="w-full border-b border-[var(--border-strong)] bg-transparent ..."
+-                                             fdprocessedid="crq0of"
+                                            >
+                                          ...
+                                        <div className="flex flex-...">
+                                          <HairlineButton type="submit" variant="solid" disabled={false}>
+                                            <button
+                                              type="submit"
+                                              onClick={undefined}
+                                              disabled={false}
+                                              className="inline-flex min-h-[40px] shrink-0 items-center justify-center..."
+-                                             fdprocessedid="umcv6p"
+                                            >
++                                             Send Brief →
+                                  <div className="mt-14 flex...">
+                                    <span>
+                                    <span>
+                                    <span>
+                                    <button
+                                      type="button"
+                                      onClick={function scrollToTop}
+                                      className="inline-flex items-center gap-1 text-[var(--ink-primary)] transition-c..."
+-                                     fdprocessedid="w4ne0w"
+                                    >
+                    ...
+
+
+
+    at button (<anonymous>:null:null)
+    at eval (components/layout/SpectrumToggle.tsx:29:11)
+    at Array.map (<anonymous>:null:null)
+    at SpectrumToggle (components/layout/SpectrumToggle.tsx:26:40)
+    at TelemetryBar (components/layout/TelemetryBar.tsx:130:13)
+    at RootLayout (app/layout.tsx:116:11)
+
+## Code Frame
+  27 |         const active = spectrum === mode;
+  28 |         return (
+> 29 |           <button
+     |           ^
+  30 |             key={mode}
+  31 |             type="button"
+  32 |             onClick={(e) => handleSelect(mode, e)}
+
+Next.js version: 15.5.31 (Webpack)

@@ -1,11 +1,33 @@
-<div align="center">
+# Ram Maharaj — Dual-Spectrum Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Personal portfolio for **Ram Maharaj** (Legal Name: **Ram Das**), independent full-stack AI developer and system architect based in Karachi, Pakistan.
 
-  <h1>Built with AI Studio</h2>
+Built with Next.js 15 App Router, React 19, TypeScript (`strict: true`), Tailwind CSS v4, Motion (`motion/react`), Lucide React, and Zod. Zero database required.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Configuration
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+All editable profile constants live in `data/profile.ts`:
+- `email`: Pre-filled with `maharajram32@gmail.com`
+- `linkedinUrl`: `https://www.linkedin.com/in/rammaharaj`
+- Replace remaining placeholder constants when ready: `[YOUR_DOMAIN]`, `[YOUR_GITHUB_URL]`, `[YOUR_UPWORK_URL]`, `[YOUR_FIVERR_URL]`, `[YOUR_CV_PDF_PATH]`.
+- `SHOW_UNIVERSITY_DETAILS`: Set to `false` by default; toggle to `true` to show the single-line academic enrollment entry at the bottom of Section 05.
 
-</div>
+## Optional Email Delivery (`POST /api/inquiry`)
+
+Configure these server-only environment variables in your host or `.env.local`:
+```env
+RESEND_API_KEY=
+INQUIRY_TO_EMAIL=
+RESEND_FROM_EMAIL=
+```
+When unset, the inquiry form automatically switches to a clean **clipboard fallback mode** displaying the formatted brief with one-click Copy and `mailto:` launch buttons.
+
+## Commands
+
+```bash
+npm run dev
+npm run lint
+npm run build
+```
+
+See `public/media/README.md` for adding optional local video reels, project stills, and your `3:4` portrait plate.
